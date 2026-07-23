@@ -993,6 +993,16 @@ button, input, select, textarea { font: inherit; }
   .wl-summary-stat:last-child { border-bottom: none; }
 
   .dark-demo .overview-grid { grid-template-columns: 1fr; }
+
+  .dark-demo .location-table-head,
+  .dark-demo .location-table-row {
+    grid-template-columns: 1.6fr 1fr 0.8fr;
+  }
+
+  .dark-demo .location-table-head > span:nth-child(2),
+  .dark-demo .location-table-row > span:nth-child(2) {
+    display: none;
+  }
 }
 
 /* ============================================
@@ -1854,4 +1864,90 @@ button, input, select, textarea { font: inherit; }
 .dark-demo .listing-market-ref {
   font-size: 0.72rem;
   color: var(--dd-text-3);
+}
+
+/* location data table (AlgoMap.jsx) */
+
+.dark-demo .algo-map-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: opacity 0.35s ease, filter 0.35s ease;
+}
+
+.dark-demo .algo-map-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--dd-text);
+}
+
+.dark-demo .algo-map-desc {
+  font-size: 0.86rem;
+  color: var(--dd-text-2);
+  max-width: 64ch;
+  line-height: 1.6;
+}
+
+.dark-demo .location-table {
+  border: 1px solid var(--dd-border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.dark-demo .location-table-head,
+.dark-demo .location-table-row {
+  display: grid;
+  grid-template-columns: 2fr 1.4fr 1fr 0.8fr;
+  gap: 12px;
+  padding: 10px 14px;
+}
+
+.dark-demo .location-table-head {
+  background: var(--dd-surface-2);
+  font-family: var(--dd-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--dd-text-3);
+}
+
+.dark-demo .location-table-row {
+  background: var(--dd-surface);
+  border-top: 1px solid var(--dd-border);
+  font-size: 0.82rem;
+  color: var(--dd-text);
+  align-items: center;
+}
+
+.dark-demo .location-table-title { font-weight: 500; }
+.dark-demo .location-table-city,
+.dark-demo .location-table-price { color: var(--dd-text-2); }
+
+.dark-demo .location-table-match {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--dd-text-3);
+}
+
+.dark-demo .location-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dd-text-3);
+}
+
+.dark-demo .location-dot--deal {
+  background: var(--dd-green);
+  box-shadow: 0 0 6px rgba(61, 220, 132, 0.6);
+}
+
+/* immersive focus — AlgoExplorer.jsx toggles body.algo-focus via IntersectionObserver
+   while its section is scrolled into view; dim everything else to draw attention to it */
+
+body.algo-focus .dark-demo .nav,
+body.algo-focus .dark-demo .algo-page-intro,
+body.algo-focus .dark-demo .algo-map-section {
+  opacity: 0.35;
+  filter: blur(0.5px);
 }
