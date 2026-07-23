@@ -1,6 +1,8 @@
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AuthProvider, useAuth } from './hooks/useAuth'
 import Layout from './components/Layout'
+import Home from './components/Home'
+import AlgoPage from './components/AlgoPage'
 import Browse from './pages/Browse'
 import ListingDetail from './pages/ListingDetail'
 import Login from './pages/Login'
@@ -20,7 +22,9 @@ function AppRoutes() {
     <Layout>
       <div key={pathname} className="page-transition">
         <Routes>
-          <Route path="/"              element={<Browse />} />
+          <Route path="/"              element={<Home />} />
+          <Route path="/browse"        element={<Browse />} />
+          <Route path="/algorithm"     element={<AlgoPage />} />
           <Route path="/listings/:id"  element={<ListingDetail />} />
           <Route path="/login"         element={<Login />} />
           <Route path="/register"      element={<Register />} />

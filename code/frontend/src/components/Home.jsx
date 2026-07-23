@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 const SPLASH_KEY = 'dd_splash_v1'
 const TARGET = 'deal detect'
@@ -85,7 +86,8 @@ function AlgoDemo() {
   )
 }
 
-function Home({ onAlgorithmClick, onWatchlistsClick }) {
+function Home() {
+  const navigate = useNavigate()
   const hasSeenSplash = sessionStorage.getItem(SPLASH_KEY) === 'done'
   const [splashDone, setSplashDone] = useState(hasSeenSplash)
   const [text, setText] = useState('')
@@ -151,8 +153,8 @@ function Home({ onAlgorithmClick, onWatchlistsClick }) {
             set discount thresholds, and let the algorithm surface underpriced listings automatically.
           </p>
           <div className="overview-actions">
-            <button className="button-primary" onClick={onAlgorithmClick}>Algorithm explorer</button>
-            <button className="button-secondary" onClick={onWatchlistsClick}>View watchlists</button>
+            <button className="button-primary" onClick={() => navigate('/algorithm')}>Algorithm explorer</button>
+            <button className="button-secondary" onClick={() => navigate('/watchlists')}>View watchlists</button>
           </div>
         </div>
 
