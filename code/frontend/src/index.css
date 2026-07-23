@@ -972,6 +972,7 @@ button, input, select, textarea { font: inherit; }
 
   .dark-demo .overview-page { grid-template-columns: 1fr; }
   .dark-demo .overview-grid { grid-template-columns: 1fr 1fr; }
+  .dark-demo .algo-demo { position: static; }
 }
 
 @media (max-width: 620px) {
@@ -1309,3 +1310,168 @@ button, input, select, textarea { font: inherit; }
 
 .dark-demo .overview-system-key { color: var(--dd-text-3); }
 .dark-demo .overview-system-val { color: var(--dd-text); }
+
+/* algo demo widget (Home.jsx) + shared "eyebrow" label used across the algorithm pages */
+
+.dark-demo .algo-eyebrow {
+  font-family: var(--dd-mono);
+  font-size: 0.72rem;
+  color: var(--dd-text-3);
+  margin: 0 0 4px;
+}
+
+.dark-demo .algo-demo {
+  background: var(--dd-surface-2);
+  border: 1px solid var(--dd-border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+}
+
+.dark-demo .algo-demo-header {
+  position: relative;
+  padding: 28px 16px 12px;
+  border-bottom: 1px solid var(--dd-border);
+}
+
+.dark-demo .algo-demo-header::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dd-red);
+  box-shadow: 16px 0 0 #e6b455, 32px 0 0 var(--dd-green);
+}
+
+.dark-demo .algo-demo-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--dd-text);
+}
+
+.dark-demo .algo-demo-input {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--dd-border);
+  font-family: var(--dd-mono);
+  font-size: 0.82rem;
+}
+
+.dark-demo .algo-demo-input-label { color: var(--dd-text-3); }
+.dark-demo .algo-demo-input-val   { color: var(--dd-text); }
+
+.dark-demo .algo-demo-steps {
+  padding: 14px 16px;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dark-demo .algo-demo-placeholder {
+  font-family: var(--dd-mono);
+  font-size: 0.82rem;
+  color: var(--dd-text-3);
+}
+
+.dark-demo .algo-demo-step {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--dd-mono);
+  font-size: 0.82rem;
+  animation: stepIn 0.3s ease both;
+}
+
+@keyframes stepIn {
+  from { opacity: 0; transform: translateX(-4px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.dark-demo .algo-demo-step-key { color: var(--dd-text-3); }
+.dark-demo .algo-demo-step-val { color: var(--dd-text); }
+.dark-demo .algo-demo-step-val.mono { color: var(--dd-accent); }
+
+.dark-demo .algo-demo-verdict {
+  margin-top: 4px;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: rgba(61, 220, 132, 0.1);
+  border: 1px solid rgba(61, 220, 132, 0.3);
+  color: var(--dd-green);
+  font-family: var(--dd-mono);
+  font-size: 0.82rem;
+  animation: stepIn 0.3s ease both;
+}
+
+.dark-demo .algo-demo-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--dd-border);
+}
+
+.dark-demo .algo-demo-play {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  background: var(--dd-accent);
+  color: #0a0a0f;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.dark-demo .algo-demo-play:hover { box-shadow: 0 0 18px var(--dd-accent-glow); }
+
+.dark-demo .algo-demo-play--reset {
+  background: transparent;
+  border-color: var(--dd-border);
+  color: var(--dd-text-2);
+}
+
+.dark-demo .algo-demo-play--reset:hover {
+  border-color: var(--dd-border-glow);
+  color: var(--dd-text);
+  box-shadow: none;
+}
+
+.dark-demo .algo-demo-running {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--dd-mono);
+  font-size: 0.82rem;
+  color: var(--dd-text-2);
+}
+
+.dark-demo .algo-demo-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dd-accent);
+  box-shadow: 0 0 8px var(--dd-accent-glow);
+  animation: dotPulse 1s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.4; transform: scale(0.8); }
+}
+
+.dark-demo .algo-demo-footer-note {
+  font-family: var(--dd-mono);
+  font-size: 0.74rem;
+  color: var(--dd-text-3);
+}
