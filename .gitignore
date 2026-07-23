@@ -25,9 +25,12 @@ replay_pid*
 
 # Superpowers subagent-driven-development scratch state
 .superpowers/
+.worktrees/
 docs/superpowers/plans/2026-06-21-deal-detector-readme.md
 docs/superpowers/plans/2026-07-06-hosted-demo.md
 docs/superpowers/plans/2026-07-06-purple-brand.md
 docs/superpowers/specs/2026-06-21-deal-detector-readme-design.md
 docs/superpowers/specs/2026-07-06-hosted-demo-design.md
 docs/superpowers/specs/2026-07-06-purple-brand-design.md
+docs/superpowers/plans/2026-07-23-demo-landing-redesign.md
+docs/superpowers/specs/2026-07-23-demo-landing-redesign-design.md
