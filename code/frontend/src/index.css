@@ -974,6 +974,7 @@ button, input, select, textarea { font: inherit; }
   .dark-demo .overview-grid { grid-template-columns: 1fr 1fr; }
   .dark-demo .algo-demo { position: static; }
   .dark-demo .algo-overview-steps { grid-template-columns: 1fr; }
+  .dark-demo .algo-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 620px) {
@@ -1548,4 +1549,303 @@ button, input, select, textarea { font: inherit; }
   font-size: 0.82rem;
   line-height: 1.55;
   color: var(--dd-text-2);
+}
+
+/* algorithm explorer — live JSON playground (AlgoExplorer.jsx) */
+
+.dark-demo .algo-explorer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.dark-demo .algo-explorer-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dark-demo .algo-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--dd-text);
+}
+
+.dark-demo .algo-sub {
+  font-size: 0.9rem;
+  color: var(--dd-text-2);
+  max-width: 62ch;
+  line-height: 1.6;
+}
+
+.dark-demo .algo-context-ref {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--dd-surface);
+  border: 1px solid var(--dd-border);
+  border-radius: 999px;
+  font-family: var(--dd-mono);
+  font-size: 0.76rem;
+}
+
+.dark-demo .algo-context-file { color: var(--dd-accent); font-weight: 600; }
+.dark-demo .algo-context-method { color: var(--dd-text-3); }
+
+.dark-demo .algo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.dark-demo .algo-editor-wrap {
+  background: var(--dd-surface);
+  border: 1px solid var(--dd-border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  transition: box-shadow 0.15s ease;
+}
+
+.dark-demo .algo-editor-wrap:focus-within {
+  box-shadow: inset 0 0 0 2px var(--dd-border-glow);
+}
+
+.dark-demo .algo-editor-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--dd-surface-2);
+  border-bottom: 1px solid var(--dd-border);
+}
+
+.dark-demo .algo-editor-tab {
+  padding: 4px 10px;
+  background: var(--dd-surface);
+  border-radius: var(--r-sm);
+}
+
+.dark-demo .algo-editor-filename {
+  font-family: var(--dd-mono);
+  font-size: 0.76rem;
+  color: var(--dd-text-2);
+}
+
+.dark-demo .algo-editor-spacer { flex: 1; }
+
+.dark-demo .algo-editor-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dark-demo .algo-editor-lang {
+  font-family: var(--dd-mono);
+  font-size: 0.72rem;
+  color: var(--dd-text-3);
+  text-transform: uppercase;
+}
+
+.dark-demo .algo-parse-status { font-size: 0.8rem; font-weight: 700; }
+.dark-demo .algo-parse-ok    { color: var(--dd-green); }
+.dark-demo .algo-parse-error { color: var(--dd-red); }
+
+.dark-demo .algo-textarea {
+  width: 100%;
+  min-height: 280px;
+  padding: 14px 16px;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: vertical;
+  font-family: var(--dd-mono);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--dd-text);
+}
+
+.dark-demo .algo-error-msg {
+  margin: 8px 16px 0;
+  font-family: var(--dd-mono);
+  font-size: 0.8rem;
+  color: var(--dd-red);
+}
+
+.dark-demo .algo-output-panel {
+  background: var(--dd-surface);
+  border: 1px solid var(--dd-border);
+  border-radius: var(--r-lg);
+  padding: 16px;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dark-demo .algo-placeholder {
+  font-family: var(--dd-mono);
+  font-size: 0.84rem;
+  color: var(--dd-text-3);
+}
+
+.dark-demo .algo-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dark-demo .algo-step {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--dd-mono);
+  font-size: 0.8rem;
+}
+
+.dark-demo .algo-step-key { color: var(--dd-text-3); }
+.dark-demo .algo-step-val { color: var(--dd-text); }
+.dark-demo .algo-step-mono { color: var(--dd-text); }
+.dark-demo .algo-val-deal { color: var(--dd-green); }
+.dark-demo .algo-val-nodeal { color: var(--dd-red); }
+.dark-demo .algo-val-missing { color: var(--dd-text-3); font-style: italic; }
+
+.dark-demo .algo-verdict {
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  font-family: var(--dd-mono);
+  font-size: 0.8rem;
+  border-left: 3px solid transparent;
+}
+
+.dark-demo .algo-verdict--deal {
+  background: rgba(61, 220, 132, 0.1);
+  border-left-color: var(--dd-green);
+  color: var(--dd-green);
+}
+
+.dark-demo .algo-verdict--nodeal {
+  background: rgba(255, 107, 107, 0.1);
+  border-left-color: var(--dd-red);
+  color: var(--dd-red);
+}
+
+.dark-demo .algo-verdict--unknown {
+  background: rgba(163, 160, 173, 0.08);
+  border-left-color: var(--dd-text-3);
+  color: var(--dd-text-2);
+}
+
+/* Listing.jsx — the result card rendered inside algo-output-panel.
+   Distinct classnames from ListingCard.jsx (used by Browse) by design. */
+
+.dark-demo .listing-card {
+  display: flex;
+  gap: 12px;
+  background: var(--dd-surface-2);
+  border: 1px solid var(--dd-border);
+  border-radius: var(--r-md);
+  padding: 12px;
+}
+
+.dark-demo .listing-card--deal {
+  border-color: rgba(61, 220, 132, 0.35);
+}
+
+.dark-demo .listing-image {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: var(--dd-surface);
+}
+
+.dark-demo .listing-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dark-demo .listing-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dark-demo .listing-card-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--dd-text);
+  line-height: 1.35;
+}
+
+.dark-demo .listing-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dark-demo .listing-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.72rem;
+  color: var(--dd-text-3);
+}
+
+.dark-demo .listing-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.78rem;
+  color: var(--dd-accent);
+  width: fit-content;
+}
+
+.dark-demo .listing-link:hover { text-decoration: underline; }
+
+.dark-demo .listing-price-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.dark-demo .listing-price-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dark-demo .listing-price-value {
+  font-family: var(--dd-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--dd-text);
+}
+
+.dark-demo .deal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(61, 220, 132, 0.15);
+  color: var(--dd-green);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.dark-demo .listing-market-ref {
+  font-size: 0.72rem;
+  color: var(--dd-text-3);
 }
