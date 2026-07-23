@@ -84,7 +84,13 @@ button, input, select, textarea { font: inherit; }
 }
 
 .page-transition {
-  animation: pageIn 0.2s ease both;
+  /* fill-mode "backwards" only (not "both"): the end keyframe (opacity:1,
+     translateY(0)) matches the element's resting styles, so dropping the
+     "forwards" portion is visually identical once the animation finishes —
+     but "both"/"forwards" would leave a non-none `transform` computed value
+     at rest, which creates a new containing block and breaks any
+     `position: fixed` descendant (e.g. Home.jsx's splash screen). */
+  animation: pageIn 0.2s ease backwards;
 }
 
 @keyframes pageIn {
