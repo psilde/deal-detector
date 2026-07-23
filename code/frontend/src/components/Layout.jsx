@@ -5,9 +5,10 @@ import { LayoutGrid, Bookmark, User, LogOut, LogIn } from 'lucide-react'
 export default function Layout({ children }) {
   const { isLoggedIn, logout } = useAuth()
   const { pathname } = useLocation()
+  const isDarkRoute = pathname === '/' || pathname === '/algorithm'
 
   return (
-    <div className="layout">
+    <div className={`layout${isDarkRoute ? ' dark-demo' : ''}`}>
       <header className="nav">
         <div className="nav-inner">
           <Link to="/" className="nav-brand">
@@ -23,7 +24,7 @@ export default function Layout({ children }) {
           </Link>
 
           <nav className="nav-links">
-            <Link to="/" className={`nav-link${pathname === '/' ? ' active' : ''}`}>
+            <Link to="/browse" className={`nav-link${pathname === '/browse' ? ' active' : ''}`}>
               <LayoutGrid size={14} strokeWidth={1.75} />
               Browse
             </Link>

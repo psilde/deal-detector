@@ -1,6 +1,6 @@
 /*___________/ deal detect \____________*/
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 /* variables */
 
@@ -979,4 +979,79 @@ button, input, select, textarea { font: inherit; }
     border-bottom: 1px solid var(--border);
   }
   .wl-summary-stat:last-child { border-bottom: none; }
+}
+
+/* ============================================
+   Dark demo theme — scoped to .dark-demo
+   (Home.jsx landing + AlgoPage.jsx explorer only;
+   never leaks into the light theme used elsewhere)
+   ============================================ */
+
+.dark-demo {
+  --dd-bg:            #0a0a0f;
+  --dd-surface:       #13131a;
+  --dd-surface-2:     #1b1b24;
+  --dd-border:        #26262f;
+  --dd-border-glow:   rgba(199, 125, 255, 0.35);
+  --dd-text:          #f2f0f5;
+  --dd-text-2:        #a3a0ad;
+  --dd-text-3:        #6b6874;
+  --dd-accent:        #C77DFF;
+  --dd-accent-glow:   rgba(199, 125, 255, 0.45);
+  --dd-green:         #3ddc84;
+  --dd-red:           #ff6b6b;
+  --dd-mono:          'JetBrains Mono', var(--mono);
+
+  background: var(--dd-bg);
+  color: var(--dd-text);
+}
+
+.mono { font-family: var(--dd-mono); }
+
+.page-enter { animation: pageIn 0.3s ease both; }
+
+/* nav re-themes automatically since it's inside .layout.dark-demo */
+
+.dark-demo .nav {
+  background: var(--dd-surface);
+  border-bottom-color: var(--dd-border);
+}
+
+.dark-demo .nav-brand-text { color: var(--dd-accent); }
+
+.dark-demo .nav-link { color: var(--dd-text-2); }
+
+.dark-demo .nav-link:hover,
+.dark-demo .nav-link.active {
+  background: rgba(199, 125, 255, 0.1);
+  color: var(--dd-text);
+}
+
+.dark-demo .btn-ghost { color: var(--dd-text-2); }
+
+.dark-demo .btn-ghost:hover:not(:disabled) {
+  background: rgba(199, 125, 255, 0.1);
+  color: var(--dd-text);
+}
+
+.dark-demo .btn-secondary {
+  background: var(--dd-surface-2);
+  color: var(--dd-text-2);
+  border-color: var(--dd-border);
+}
+
+.dark-demo .btn-secondary:hover:not(:disabled) {
+  background: var(--dd-surface);
+  color: var(--dd-text);
+}
+
+.dark-demo .btn-primary {
+  background: var(--dd-accent);
+  color: #0a0a0f;
+  border-color: var(--dd-accent);
+}
+
+.dark-demo .btn-primary:hover:not(:disabled) {
+  background: #d9a3ff;
+  border-color: #d9a3ff;
 }
