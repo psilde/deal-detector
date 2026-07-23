@@ -1055,3 +1055,70 @@ button, input, select, textarea { font: inherit; }
   background: #d9a3ff;
   border-color: #d9a3ff;
 }
+
+/* splash screen (Home.jsx) */
+
+.dark-demo .splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--dd-bg);
+  opacity: 1;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.dark-demo .splash-screen.splash-exit {
+  opacity: 0;
+  transform: scale(0.98);
+}
+
+.dark-demo .splash-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.dark-demo .splash-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--dd-mono);
+  font-size: 1.6rem;
+}
+
+.dark-demo .splash-prompt {
+  color: var(--dd-accent);
+  text-shadow: 0 0 16px var(--dd-accent-glow);
+}
+
+.dark-demo .splash-text {
+  color: var(--dd-text);
+  letter-spacing: -0.01em;
+}
+
+.dark-demo .splash-cursor {
+  display: inline-block;
+  width: 0.5em;
+  height: 1.1em;
+  background: var(--dd-accent);
+  box-shadow: 0 0 10px var(--dd-accent-glow);
+}
+
+.dark-demo .splash-cursor-blink {
+  animation: splashBlink 1s steps(1) infinite;
+}
+
+@keyframes splashBlink {
+  50% { opacity: 0; }
+}
+
+.dark-demo .splash-ready {
+  font-family: var(--dd-mono);
+  font-size: 0.8rem;
+  color: var(--dd-text-3);
+  animation: pageIn 0.3s ease both;
+}
