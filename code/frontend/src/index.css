@@ -973,6 +973,7 @@ button, input, select, textarea { font: inherit; }
   .dark-demo .overview-page { grid-template-columns: 1fr; }
   .dark-demo .overview-grid { grid-template-columns: 1fr 1fr; }
   .dark-demo .algo-demo { position: static; }
+  .dark-demo .algo-overview-steps { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 620px) {
@@ -1474,4 +1475,77 @@ button, input, select, textarea { font: inherit; }
   font-family: var(--dd-mono);
   font-size: 0.74rem;
   color: var(--dd-text-3);
+}
+
+/* algorithm explorer page (AlgoPage.jsx) */
+
+.dark-demo .algo-page {
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: 56px var(--page-px) 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.dark-demo .algo-page-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: opacity 0.35s ease, filter 0.35s ease;
+}
+
+.dark-demo .algo-page-title {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--dd-text);
+}
+
+.dark-demo .algo-page-desc {
+  font-size: 0.95rem;
+  color: var(--dd-text-2);
+  max-width: 60ch;
+  line-height: 1.6;
+}
+
+.dark-demo .algo-overview-steps {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.dark-demo .algo-overview-step {
+  display: flex;
+  gap: 14px;
+  background: var(--dd-surface);
+  border: 1px solid var(--dd-border);
+  border-radius: var(--r-lg);
+  padding: 16px;
+}
+
+.dark-demo .algo-overview-n {
+  font-family: var(--dd-mono);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--dd-accent);
+  opacity: 0.5;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.dark-demo .algo-overview-step strong {
+  display: block;
+  font-family: var(--dd-mono);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--dd-text);
+  margin-bottom: 4px;
+}
+
+.dark-demo .algo-overview-step p {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--dd-text-2);
 }
