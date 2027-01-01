@@ -5,7 +5,7 @@ import { LayoutGrid, Bookmark, User, LogOut, LogIn } from 'lucide-react'
 export default function Layout({ children }) {
   const { isLoggedIn, logout } = useAuth()
   const { pathname } = useLocation()
-  const isDarkRoute = pathname === '/' || pathname === '/algorithm'
+  const isDarkRoute = pathname === '/'
 
   return (
     <div className={`layout${isDarkRoute ? ' dark-demo' : ''}`}>

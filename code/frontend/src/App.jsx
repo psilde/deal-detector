@@ -2,7 +2,6 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-route
 import { AuthProvider, useAuth } from './hooks/useAuth'
 import Layout from './components/Layout'
 import Home from './components/Home'
-import AlgoPage from './components/AlgoPage'
 import Browse from './pages/Browse'
 import ListingDetail from './pages/ListingDetail'
 import Login from './pages/Login'
@@ -24,7 +23,6 @@ function AppRoutes() {
         <Routes>
           <Route path="/"              element={<Home />} />
           <Route path="/browse"        element={<Browse />} />
-          <Route path="/algorithm"     element={<AlgoPage />} />
           <Route path="/listings/:id"  element={<ListingDetail />} />
           <Route path="/login"         element={<Login />} />
           <Route path="/register"      element={<Register />} />

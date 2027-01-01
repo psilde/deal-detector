@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 const SPLASH_KEY = 'dd_splash_v1'
-const TARGET = 'deal detect'
+const TARGET = 'deals'
 
 const DEMO_STEPS = [
   { key: 'normaliseKeyword()',          label: 'Normalising keyword…',   value: '"rtx 4080 super"',       mono: true  },
@@ -36,7 +36,6 @@ function AlgoDemo() {
   return (
     <div className="algo-demo">
       <div className="algo-demo-header">
-        <p className="algo-eyebrow">// algorithm.execute()</p>
         <h2 className="algo-demo-title">Live execution trace</h2>
       </div>
 
@@ -47,7 +46,7 @@ function AlgoDemo() {
 
       <div className="algo-demo-steps">
         {step === 0 && !running && (
-          <div className="algo-demo-placeholder">// press run to execute</div>
+          <div className="algo-demo-placeholder">Press run to execute</div>
         )}
         {DEMO_STEPS.map((s, i) => i < step && (
           <div key={s.key} className="algo-demo-step">
@@ -147,13 +146,13 @@ function Home() {
     <div className="overview-page page-enter">
       <div className="overview-left">
         <div className="overview-header">
-          <h1 className="overview-title">Deal Detect</h1>
+          <h1 className="overview-title">deals</h1>
           <p className="overview-desc">
             A market-aware deal matching engine built on Spring Boot. Create watchlists,
             set discount thresholds, and let the algorithm surface underpriced listings automatically.
           </p>
           <div className="overview-actions">
-            <button className="button-primary" onClick={() => navigate('/algorithm')}>Algorithm explorer</button>
+            <button className="button-primary" onClick={() => navigate('/browse')}>Browse listings</button>
             <button className="button-secondary" onClick={() => navigate('/watchlists')}>View watchlists</button>
           </div>
         </div>
@@ -185,7 +184,7 @@ function Home() {
               <code style={{ fontFamily: 'ui-monospace, monospace', fontSize: '0.8em' }}>
                 DealMatchingService.java
               </code>{' '}
-              directly. Explore it interactively in the Algorithm tab.
+              directly — see it evaluate a live example in the panel alongside.
             </p>
           </div>
         </div>
